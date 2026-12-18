@@ -9,6 +9,8 @@ Aplikasi catatan jualan untuk penjual online kecil yang menerima order lewat cha
 - Panduan cara pakai yang muncul otomatis di kunjungan pertama, dan bisa dibuka lagi lewat tombol **Cara pakai**.
 - Pengingat backup kalau ada order yang belum pernah di-backup, atau backup terakhir sudah lebih dari 7 hari.
 - Tanggal selalu mengikuti zona waktu Asia/Jakarta.
+- Tetap bisa dibuka saat offline atau sinyal jelek setelah sekali dibuka online.
+- Kalau aplikasi dibuka di dua tab sekaligus, datanya disamakan otomatis supaya tidak saling menimpa.
 
 ## Cara pakai
 
@@ -21,5 +23,6 @@ Data tersimpan di browser tempat aplikasi dibuka. Ganti HP, ganti browser, atau 
 | File | Fungsi |
 | --- | --- |
 | `index.html` | Seluruh aplikasi (HTML, CSS, JavaScript), tanpa library tambahan |
+| `sw.js` | Service worker: menyimpan salinan aplikasi supaya bisa dibuka offline. Selalu mengambil versi terbaru dulu kalau ada internet (maks. 4 detik). Data jualan tidak lewat file ini |
 | `manifest.webmanifest`, `icon-*.png` | Nama dan ikon saat dipasang di layar utama |
 | `.nojekyll` | Supaya GitHub Pages menyajikan file apa adanya |
