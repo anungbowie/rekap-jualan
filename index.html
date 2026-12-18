@@ -4,178 +4,303 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rekap Jualan</title>
-<meta name="claude:search" content="Rekap Jualan adalah aplikasi catatan jualan untuk penjual online kecil yang menerima order lewat chat. Pengguna mencatat order, stok produk, status kirim dan bayar, lalu membuat pesan tagihan dan rekap harian untuk WhatsApp, membaca panduan cara pakai, serta menyimpan backup dan file Excel ke Google Drive. Tampilan bersih dengan tiga tab besar: Order, Stok, Rekap. Mirip buku kas sederhana atau kasir mini.">
+<meta name="claude:search" content="Rekap Jualan adalah aplikasi catatan jualan untuk penjual online kecil yang menerima order lewat chat. Pengguna mencatat order, stok produk, status kirim dan bayar, lalu membuat pesan tagihan dan rekap harian untuk WhatsApp, membaca panduan cara pakai, serta menyimpan backup dan file Excel ke Google Drive. Tampilan modern berwarna biru kobalt dan hijau lime dengan ilustrasi HP, paket, dan koin, ikon di setiap tombol, serta tiga tab besar: Order, Stok, Rekap. Mirip buku kas sederhana atau kasir mini.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
-<meta name="theme-color" content="#ffb627">
+<meta name="theme-color" content="#3355ff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#15130f);--ink:light-dark(#1d1a16,#f5f0e6);--soft:light-dark(#6b6358,#b3a998);
---band:light-dark(#ffb627,#3a2c0c);--bandInk:light-dark(#1d1a16,#ffd27a);
---card:light-dark(#fbf8f2,#201d18);--line:light-dark(#e8e1d4,#38322a);
---btn:light-dark(#1d1a16,#ffb627);--btnInk:light-dark(#ffffff,#1d1a16);
---red:light-dark(#d62828,#ff6b6b);--redSoft:light-dark(#fde8e8,#3a1616);
---ok:light-dark(#1f7a4d,#5fd49a);--okSoft:light-dark(#e4f4ea,#14301f);
---warn:light-dark(#9a5b00,#ffc46b);--warnSoft:light-dark(#fff3d6,#3a2c0c);
---r:14px}
+--bg:light-dark(#ffffff,#0b0e1a);--ink:light-dark(#0f1222,#eef0ff);--soft:light-dark(#5b6178,#a3a9c6);
+--brand:light-dark(#3355ff,#6f88ff);--brandInk:#ffffff;--brandSoft:light-dark(#eef1ff,#1a2147);
+--hero:light-dark(#3355ff,#2140d6);--lime:#c8f560;--limeInk:#0f1222;
+--card:light-dark(#f6f7fc,#141933);--line:light-dark(#e4e7f2,#262d4d);
+--red:light-dark(#e5383b,#ff6b6d);--redSoft:light-dark(#ffeceb,#3a161b);
+--ok:light-dark(#11865a,#4fe0a5);--okSoft:light-dark(#e3f8ee,#0f2f24);
+--warn:light-dark(#a15c00,#ffc56b);--warnSoft:light-dark(#fff4dc,#33260b);
+--r:18px;--shadow:0 1px 2px rgba(15,18,34,.06),0 8px 24px -12px rgba(15,18,34,.18)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;font-feature-settings:"tnum" 1}
 button,input,select,textarea{font:inherit;color:inherit}
 h1,h2,h3{line-height:1.1;margin:0}
+svg.i{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .wrap{max-width:1100px;margin:0 auto;padding-inline:max(16px,4vw)}
-header{background:var(--band);color:var(--bandInk)}
-header .wrap{padding-block:22px 0}
-h1{font-size:clamp(32px,6vw,46px);font-weight:800;letter-spacing:-.02em}
-header p{margin:6px 0 18px;font-weight:500}
-nav{display:flex;gap:6px;position:sticky;top:0;z-index:5;background:var(--band)}
-nav .wrap{display:flex;gap:6px;padding-block:0;width:100%}
-nav button{flex:1;min-height:52px;border:0;border-radius:var(--r) var(--r) 0 0;background:transparent;font-weight:700;font-size:17px;cursor:pointer;color:var(--bandInk)}
-nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
-main{padding-block:20px 60px}
+/* header */
+header{background:var(--hero);color:#fff;position:relative;overflow:hidden}
+header::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;right:-160px;top:-260px;background:rgba(255,255,255,.07)}
+header::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;left:-120px;bottom:-150px;background:rgba(200,245,96,.12)}
+.hd{display:grid;grid-template-columns:minmax(0,1fr) clamp(140px,36vw,330px);gap:8px;align-items:center;padding-block:20px 6px;position:relative;z-index:1}
+.brand{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;background:rgba(255,255,255,.14);padding:6px 12px 6px 8px;border-radius:99px;margin-bottom:12px}
+.brand i{width:22px;height:22px;border-radius:7px;background:var(--lime);display:grid;place-items:center;color:var(--limeInk)}
+.brand i svg{width:14px;height:14px}
+h1{font-size:clamp(32px,6.4vw,52px);font-weight:800;letter-spacing:-.03em;line-height:1.02}
+#hello{margin:8px 0 14px;font-weight:500;opacity:.92;max-width:34ch}
+.helpBtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px 8px 12px;border-radius:99px;border:0;background:#fff;color:var(--hero);font-weight:700;cursor:pointer}
+:root[data-theme=dark] .helpBtn{color:#2140d6}
+.hero{width:100%;height:auto;display:block}
+nav{position:sticky;top:0;z-index:5;background:var(--hero);padding-block:10px 12px}
+nav .wrap{display:flex;gap:6px}
+nav [role=tablist]{display:flex;gap:4px;background:rgba(255,255,255,.14);padding:5px;border-radius:99px;width:100%}
+nav button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border:0;border-radius:99px;background:transparent;font-weight:700;font-size:16px;cursor:pointer;color:#fff}
+nav button[aria-selected=true]{background:#fff;color:#0f1222;box-shadow:0 4px 14px -6px rgba(0,0,0,.35)}
+nav button[aria-selected=true] svg{color:var(--hero)}
+main{padding-block:22px 64px}
 section[hidden]{display:none}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px}
-.stat b{display:block;font-size:clamp(20px,4.4vw,30px);font-weight:800;letter-spacing:-.01em;line-height:1.15;overflow-wrap:anywhere}
+/* angka ringkas */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:grid;gap:2px;text-align:left;font:inherit;color:inherit}
+.stat .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--brandSoft);color:var(--brand);margin-bottom:8px}
+.stat b{display:block;font-size:clamp(21px,4.6vw,30px);font-weight:800;letter-spacing:-.02em;line-height:1.12;overflow-wrap:anywhere}
 .stat span{font-size:14px;color:var(--soft)}
-.stat.due{background:var(--redSoft);border-color:transparent;cursor:pointer;text-align:left;font:inherit}
+.stat.due{background:var(--redSoft);border-color:transparent;cursor:pointer}
+.stat.due .ic{background:var(--red);color:#fff}
 .stat.due b{color:var(--red)}
-@media(max-width:560px){.stats{grid-template-columns:1fr 1fr}.stat.due{grid-column:1/-1}}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 18px;border-radius:12px;border:2px solid var(--btn);background:var(--btn);color:var(--btnInk);font-weight:700;cursor:pointer;text-decoration:none;font-size:16px}
-.btn.big{min-height:58px;font-size:18px;width:100%}
-.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.stat.due span{display:flex;align-items:center;gap:4px}
+@media(max-width:560px){.stats{grid-template-columns:1fr 1fr}.stat.due{grid-column:1/-1;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:center}.stat.due .ic{grid-row:span 2;margin:0}}
+/* tombol */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 18px;border-radius:14px;border:2px solid var(--brand);background:var(--brand);color:var(--brandInk);font-weight:700;cursor:pointer;text-decoration:none;font-size:16px;line-height:1.2;text-align:center}
+.btn.big{min-height:60px;font-size:18px;width:100%;background:var(--lime);border-color:var(--lime);color:var(--limeInk);border-radius:18px;box-shadow:0 10px 24px -14px rgba(90,130,0,.9)}
+.btn.big svg{width:24px;height:24px;background:var(--limeInk);color:var(--lime);border-radius:8px;padding:3px}
+.btn.ghost{background:var(--bg);color:var(--ink);border-color:var(--line)}
+.btn.ghost svg{color:var(--brand)}
 .btn.danger{background:transparent;color:var(--red);border-color:var(--red)}
 .btn.dangerFill{background:var(--red);border-color:var(--red);color:#fff}
 .btn.wa{background:#1fa855;border-color:#1fa855;color:#fff}
-.btn.sm{min-height:44px;padding:8px 14px;font-size:15px}
+.btn.sm{min-height:44px;padding:8px 14px;font-size:15px;border-radius:12px}
 .btn:disabled{opacity:.45;cursor:not-allowed}
-:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+main :focus-visible,.sheet :focus-visible{outline-color:var(--brand)}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .filters{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:8px;margin:16px 0}
+.search{position:relative}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--soft);pointer-events:none}
+.search input{padding-left:44px}
 @media(max-width:720px){.filters{grid-template-columns:1fr 1fr}.filters .q{grid-column:1/-1}}
-input,select,textarea{width:100%;min-height:48px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);font-size:16px}
+input,select,textarea{width:100%;min-height:48px;padding:10px 12px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);font-size:16px}
+input:focus,select:focus,textarea:focus{border-color:var(--brand);outline:3px solid var(--brandSoft);outline-offset:0}
 textarea{min-height:90px;resize:vertical}
 label{display:block;font-weight:600;font-size:15px;margin-bottom:4px}
 label small{font-weight:400;color:var(--soft)}
 .field{margin-bottom:12px}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-.dayhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:22px 0 8px;font-weight:700;font-size:18px}
-.dayhead span{font-weight:500;font-size:14px;color:var(--soft)}
-.orders{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:10px}
-.order{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:8px}
-.order.batal{opacity:.6}
-.order .top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
-.order h3{font-size:18px;font-weight:700;overflow-wrap:anywhere}
-.order .time{font-size:14px;color:var(--soft);white-space:nowrap}
-.order ul{margin:0;padding:0;list-style:none;font-size:15px}
+/* daftar order */
+.dayhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:24px 0 10px;font-weight:800;font-size:19px;letter-spacing:-.01em}
+.dayhead span{font-weight:600;font-size:14px;color:var(--soft);background:var(--card);padding:4px 10px;border-radius:99px}
+.orders{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}
+.order{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:9px;box-shadow:var(--shadow)}
+.order.batal{opacity:.55;box-shadow:none}
+.order .top{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:0}
+.who{display:flex;align-items:center;gap:10px;min-width:0}
+.av{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:15px;background:var(--brandSoft);color:var(--brand)}
+.order h3{font-size:17px;font-weight:700;overflow-wrap:anywhere}
+.order .time{font-size:13px;color:var(--soft);white-space:nowrap;background:var(--card);padding:3px 9px;border-radius:99px}
+.order ul{margin:0;padding:10px 12px;list-style:none;font-size:15px;background:var(--card);border-radius:12px;display:grid;gap:2px}
 .order li{display:flex;justify-content:space-between;gap:8px}
 .order .note{font-size:14px;color:var(--soft);font-style:italic;overflow-wrap:anywhere}
-.order .tot{display:flex;justify-content:space-between;font-weight:800;font-size:18px;border-top:1px dashed var(--line);padding-top:6px}
-.tag{display:inline-block;padding:3px 10px;border-radius:99px;font-size:14px;font-weight:700}
+.order .tot{display:flex;justify-content:space-between;font-weight:800;font-size:19px;letter-spacing:-.01em}
+.tag{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:99px;font-size:13px;font-weight:700}
+.tag::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
 .tag.belum{background:var(--redSoft);color:var(--red)}
 .tag.dp{background:var(--warnSoft);color:var(--warn)}
 .tag.lunas{background:var(--okSoft);color:var(--ok)}
-.order select{min-height:44px;padding:6px 10px;font-weight:600;width:auto;flex:1}
-.empty{text-align:center;padding:36px 16px;border:2px dashed var(--line);border-radius:var(--r);color:var(--soft)}
+.sisa{color:var(--red);font-weight:700;font-size:15px}
+.order select{min-height:44px;padding:6px 10px;font-weight:600;width:auto;flex:1;border-radius:12px}
+/* kosong */
+.empty{text-align:center;padding:26px 16px 30px;border:2px dashed var(--line);border-radius:var(--r);color:var(--soft)}
+.empty svg.art{width:min(220px,70%);height:auto;margin:0 auto 6px;display:block}
 .empty p{margin:0 0 14px}
-.restock{background:var(--redSoft);border-radius:var(--r);padding:14px 16px;margin-bottom:16px}
-.restock h2{font-size:19px;color:var(--red);margin-bottom:6px}
-.restock ul{margin:0;padding-left:20px}
-.prods{display:grid;gap:8px;margin-top:14px}
-.prod{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
-.prod.low{border-color:var(--red);box-shadow:inset 4px 0 0 var(--red)}
-.prod h3{font-size:17px;overflow-wrap:anywhere}
+.empty b{color:var(--ink);font-size:18px}
+/* stok */
+.restock{background:var(--redSoft);border-radius:var(--r);padding:16px;margin-bottom:16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start}
+.restock .ic{width:42px;height:42px;border-radius:13px;background:var(--red);color:#fff;display:grid;place-items:center}
+.restock h2{font-size:18px;color:var(--red);margin-bottom:4px}
+.restock ul{margin:0;padding-left:18px}
+.okbar{display:flex;align-items:center;gap:10px;background:var(--okSoft);color:var(--ok);padding:12px 14px;border-radius:14px;margin-bottom:14px;font-weight:700}
+.prods{display:grid;gap:10px;margin-top:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.prod{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:14px;box-shadow:var(--shadow)}
+.prod .pi{width:44px;height:44px;border-radius:13px;background:var(--brandSoft);color:var(--brand);display:grid;place-items:center}
+.prod.low{border-color:var(--red)}
+.prod.low .pi{background:var(--redSoft);color:var(--red)}
+.prod h3{font-size:16px;overflow-wrap:anywhere}
 .prod .meta{font-size:14px;color:var(--soft)}
-.stock{display:flex;align-items:center;gap:6px}
-.stock b{min-width:48px;text-align:center;font-size:22px;font-weight:800}
+.stock{display:flex;align-items:center;gap:4px;background:var(--card);border-radius:99px;padding:3px}
+.stock b{min-width:40px;text-align:center;font-size:20px;font-weight:800}
 .prod.low .stock b{color:var(--red)}
-.round{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);font-size:22px;font-weight:700;cursor:pointer;line-height:1}
+.round{width:44px;height:44px;border-radius:50%;border:0;background:var(--bg);font-size:22px;font-weight:700;cursor:pointer;line-height:1;display:grid;place-items:center;color:var(--brand);box-shadow:0 1px 3px rgba(15,18,34,.12)}
 .prod .acts{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
-.datechips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin:10px 0 14px}
-.datechips button{flex:none;min-height:44px;padding:8px 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);font-weight:600;cursor:pointer}
-.datechips button[aria-pressed=true]{background:var(--btn);color:var(--btnInk);border-color:var(--btn)}
-.recap{border-radius:20px;overflow:hidden;border:1px solid var(--line)}
-.recap .rh{background:var(--band);color:var(--bandInk);padding:20px}
-.recap .rh h2{font-size:clamp(26px,5vw,36px);font-weight:800}
-.recap .rh p{margin:4px 0 0;font-weight:500}
+@media(max-width:420px){.prod{grid-template-columns:auto minmax(0,1fr)}.stock{grid-column:1/-1;justify-self:start}}
+/* rekap */
+.rtitle{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.rtitle h2{font-size:26px;letter-spacing:-.02em}
+.datebox{position:relative;width:auto}
+.datechips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin:12px 0 14px}
+.datechips button{flex:none;min-height:44px;padding:8px 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);font-weight:600;cursor:pointer}
+.datechips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.recap{border-radius:24px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow)}
+.recap .rh{background:var(--hero);color:#fff;padding:22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;position:relative;overflow:hidden}
+.recap .rh h2{font-size:clamp(28px,5vw,38px);font-weight:800;letter-spacing:-.02em}
+.recap .rh p{margin:4px 0 0;font-weight:500;opacity:.9}
+.recap .rh svg.deco{width:clamp(90px,22vw,150px);height:auto}
 .recap .figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line)}
-.recap .figs div{background:var(--bg);padding:16px}
-.recap .figs b{display:block;font-size:clamp(20px,4.5vw,30px);font-weight:800;overflow-wrap:anywhere}
+.recap .figs div{background:var(--bg);padding:18px}
+.recap .figs b{display:block;font-size:clamp(21px,4.6vw,30px);font-weight:800;letter-spacing:-.02em;overflow-wrap:anywhere}
 .recap .figs span{font-size:14px;color:var(--soft)}
 .recap .figs .r b{color:var(--red)}
 @media(max-width:560px){.recap .figs{grid-template-columns:1fr 1fr}.recap .figs .r{grid-column:1/-1}}
-.recap .lists{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;padding:18px 20px}
+.recap .lists{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;padding:20px 22px;background:var(--bg)}
 @media(max-width:640px){.recap .lists{grid-template-columns:1fr}}
-.recap h3{font-size:17px;margin-bottom:8px}
-.bars{display:grid;gap:8px}
+.recap h3{font-size:17px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.recap h3 svg{color:var(--brand)}
+.bars{display:grid;gap:10px}
 .bar{font-size:15px}
 .bar .l{display:flex;justify-content:space-between;gap:8px}
-.bar .t{height:10px;border-radius:6px;background:var(--card);overflow:hidden;margin-top:3px}
-.bar .t i{display:block;height:100%;background:var(--band)}
-:root[data-theme=dark] .bar .t i{background:#ffb627}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .bar .t i{background:#ffb627}}
+.bar .t{height:10px;border-radius:6px;background:var(--brandSoft);overflow:hidden;margin-top:4px}
+.bar .t i{display:block;height:100%;border-radius:6px;background:var(--brand)}
+.bar:first-child .t i{background:linear-gradient(90deg,var(--brand),#7d93ff)}
 .recap .lists ul{margin:0;padding-left:20px}
 .recap .lists .red{color:var(--red);font-weight:600}
 .recapActs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
 @media(max-width:640px){.recapActs{grid-template-columns:1fr}}
-.datasec{margin-top:34px;padding:18px;border-radius:var(--r);background:var(--card);border:1px solid var(--line)}
-.datasec h2{font-size:22px;margin-bottom:4px}
+.datasec{margin-top:34px;padding:20px;border-radius:24px;background:var(--card);border:1px solid var(--line)}
+.datasec .dh{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.datasec .dh .ic{width:44px;height:44px;border-radius:14px;background:var(--brand);color:#fff;display:grid;place-items:center}
+.datasec h2{font-size:22px}
 .datasec>p{margin:0 0 14px;color:var(--soft)}
 .datasec .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:8px;margin-top:12px}
-.modal{position:fixed;inset:0;background:rgba(20,16,10,.55);display:flex;align-items:flex-end;justify-content:center;z-index:50;padding:0}
+/* dialog */
+.modal{position:fixed;inset:0;background:rgba(10,14,35,.55);display:flex;align-items:flex-end;justify-content:center;z-index:50;padding:0}
 .modal[hidden]{display:none}
-.sheet{background:var(--bg);width:100%;max-width:620px;max-height:92%;overflow:auto;border-radius:22px 22px 0 0;padding:20px max(16px,4vw) calc(20px + env(safe-area-inset-bottom,0px))}
-@media(min-width:700px){.modal{align-items:center;padding:20px}.sheet{border-radius:22px}}
-.sheet h2{font-size:24px;margin-bottom:14px}
+.sheet{background:var(--bg);width:100%;max-width:620px;max-height:92%;overflow:auto;border-radius:26px 26px 0 0;padding:22px max(16px,4vw) calc(20px + env(safe-area-inset-bottom,0px))}
+.sheet::before{content:"";display:block;width:44px;height:5px;border-radius:9px;background:var(--line);margin:-8px auto 14px}
+@media(min-width:700px){.modal{align-items:center;padding:20px}.sheet{border-radius:26px}.sheet::before{display:none}}
+.sheet h2{font-size:24px;margin-bottom:14px;letter-spacing:-.02em}
 .sheet:focus{outline:none}
 .items{display:grid;gap:8px;margin-bottom:8px}
 .item{display:grid;grid-template-columns:minmax(0,1fr) 84px 44px;gap:6px;align-items:center}
 .item input{text-align:center}
 .x{width:44px;height:48px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);font-size:20px;cursor:pointer}
-.total{display:flex;justify-content:space-between;align-items:baseline;font-size:20px;font-weight:800;padding:12px 0;border-top:2px solid var(--ink);margin-top:6px}
-.total span{font-size:15px;font-weight:500;color:var(--soft)}
-.warnbox{background:var(--redSoft);color:var(--red);border-radius:12px;padding:12px 14px;margin:8px 0;font-weight:600}
+.total{display:flex;justify-content:space-between;align-items:baseline;font-size:21px;font-weight:800;padding:14px 16px;background:var(--brandSoft);border-radius:14px;margin-top:6px}
+.total span{font-size:15px;font-weight:600;color:var(--soft)}
+.total b{color:var(--brand)}
+.warnbox{background:var(--redSoft);color:var(--red);border-radius:14px;padding:12px 14px;margin:8px 0;font-weight:600}
 .warnbox ul{margin:4px 0 0;padding-left:20px;font-weight:500}
-.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.seg button{min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font-weight:700;cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--btn);color:var(--btnInk);border-color:var(--btn)}
-.msg{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:15px;min-height:200px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--card);padding:4px;border-radius:16px}
+.seg button{min-height:46px;border-radius:12px;border:0;background:transparent;font-weight:700;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--brand);color:#fff}
+.msg{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:14px;font-size:15px;min-height:200px}
 .sheetActs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:14px}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:600;z-index:80;max-width:calc(100% - 32px);text-align:center}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:600;z-index:80;max-width:calc(100% - 32px);text-align:center;box-shadow:0 12px 30px -10px rgba(0,0,0,.45)}
 .toast[hidden]{display:none}
-.banner{background:var(--warnSoft);color:var(--warn);padding:10px 14px;border-radius:12px;margin-bottom:14px;font-weight:600}
-.head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.helpBtn{flex:none;min-height:44px;padding:8px 16px;border-radius:99px;border:2px solid var(--bandInk);background:transparent;color:var(--bandInk);font-weight:700;cursor:pointer;margin-top:4px}
-.remind{background:var(--warnSoft);border-radius:var(--r);padding:14px 16px;margin-bottom:16px}
+.banner{background:var(--warnSoft);color:var(--warn);padding:12px 14px;border-radius:14px;margin-bottom:14px;font-weight:600}
+.hint{font-size:14px;color:var(--soft);margin:6px 0 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.remind{background:var(--warnSoft);border-radius:var(--r);padding:16px;margin-bottom:16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start}
+.remind .ic{width:42px;height:42px;border-radius:13px;background:#ffb020;color:#2b1a00;display:grid;place-items:center}
 .remind b{display:block;font-size:17px;color:var(--warn);margin-bottom:4px}
 .remind p{margin:0 0 10px}
 .steps{margin:0 0 14px;padding:0;list-style:none;counter-reset:s;display:grid;gap:12px}
-.steps li{counter-increment:s;display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:start}
-.steps li::before{content:counter(s);width:36px;height:36px;border-radius:50%;background:var(--band);color:var(--bandInk);display:grid;place-items:center;font-weight:800}
+.steps li{counter-increment:s;display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start}
+.steps li::before{content:counter(s);width:36px;height:36px;border-radius:12px;background:var(--brandSoft);color:var(--brand);display:grid;place-items:center;font-weight:800}
 .steps li.key::before{background:var(--red);color:#fff}
 .steps b{display:block}
-.hint{font-size:14px;color:var(--soft);margin:6px 0 0}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-@media(prefers-reduced-motion:no-preference){.btn,.round,nav button{transition:transform .08s}.btn:active,.round:active{transform:scale(.97)}}
+.helpHero{background:var(--hero);border-radius:20px;padding:10px 14px 0;margin-bottom:16px}.helpHero .hero{max-width:300px;margin:0 auto}
+.helpArt{display:block;width:min(260px,80%);height:auto;margin:-4px auto 10px}
+@media(prefers-reduced-motion:no-preference){.btn,.round,nav button{transition:transform .08s,background-color .15s}.btn:active,.round:active{transform:scale(.97)}.hero .float{animation:fl 5s ease-in-out infinite}.hero .float2{animation:fl 6s ease-in-out -2s infinite}@keyframes fl{50%{transform:translateY(-6px)}}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></symbol>
+ <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9M7.5 5.2l9 4.5"/></symbol>
+ <symbol id="i-chart" viewBox="0 0 24 24"><rect x="4" y="11" width="4" height="9" rx="1.5"/><rect x="10" y="5" width="4" height="15" rx="1.5"/><rect x="16" y="14" width="4" height="6" rx="1.5"/></symbol>
+ <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18M16 15h2"/><path d="M6 6V5a2 2 0 0 1 2.4-2l8 1.6"/></symbol>
+ <symbol id="i-hourglass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+ <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 20l1.4-4A8 8 0 1 1 8.6 19z"/><path d="M9 11h.01M12.5 11h.01M16 11h.01" stroke-width="2.6"/></symbol>
+ <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+ <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></symbol>
+ <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8"/><path d="M12 12v8M9 15l3-3 3 3"/></symbol>
+ <symbol id="i-sheet" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M4 9h16M4 15h16M10 3v18"/></symbol>
+ <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+ <symbol id="i-restore" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></symbol>
+ <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M11 3l1.8 5.2L18 10l-5.2 1.8L11 17l-1.8-5.2L4 10l5.2-1.8z"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></symbol>
+ <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol>
+ <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+ <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 7h12v10H2zM14 10h4l3 3v4h-7"/><circle cx="6.5" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+ <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></symbol>
+ <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.2a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .9-1 1.6v.4M12 17h.01"/></symbol>
+ <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+ <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12 20 4l-6 16-3-7z"/><path d="m11 13 9-9"/></symbol>
+ <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></symbol>
+ <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+ <symbol id="i-pkg" viewBox="0 0 24 24"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/><path d="m16 15.5 2-1" stroke-width="2.4"/></symbol>
+ <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 21a7 7 0 0 0 7-7c0-4-3-6-4-9-2 2-2 4-2 5-1-1-2-2-2-4-3 2-6 5-6 8a7 7 0 0 0 7 7z"/></symbol>
+</svg>
+
 <header>
-  <div class="wrap">
-    <div class="head"><h1>Rekap Jualan</h1><button class="helpBtn" id="helpBtn" type="button">Cara pakai</button></div>
-    <p id="hello">Catat order, pantau stok, tagih dengan sopan.</p>
+  <div class="wrap hd">
+    <div>
+      <span class="brand"><i><svg class="i" aria-hidden="true"><use href="#i-receipt"/></svg></i>Catatan jualan online</span>
+      <h1>Rekap Jualan</h1>
+      <p id="hello">Catat order, pantau stok, tagih dengan sopan.</p>
+      <button class="helpBtn" id="helpBtn" type="button"><svg class="i" aria-hidden="true"><use href="#i-help"/></svg>Cara pakai</button>
+    </div>
+    <svg class="hero" viewBox="0 0 330 240" role="img" aria-label="Ilustrasi HP berisi chat order, paket, dan koin">
+ <ellipse cx="170" cy="226" rx="140" ry="9" fill="#0a1a7a" opacity=".35"/>
+ <circle cx="186" cy="112" r="96" fill="#ffffff" opacity=".1"/>
+ <g class="float">
+  <rect x="118" y="18" width="104" height="196" rx="22" fill="#0f1222"/>
+  <rect x="124" y="24" width="10" height="184" rx="5" fill="#ffffff" opacity=".08"/>
+  <rect x="126" y="32" width="88" height="170" rx="14" fill="#ffffff"/>
+  <rect x="156" y="26" width="28" height="6" rx="3" fill="#0f1222"/>
+  <rect x="134" y="44" width="56" height="20" rx="10" fill="#eef1ff"/><rect x="142" y="52" width="34" height="4" rx="2" fill="#9aa8ff"/>
+  <rect x="152" y="70" width="54" height="20" rx="10" fill="#c8f560"/><rect x="160" y="78" width="30" height="4" rx="2" fill="#4c6b00"/>
+  <rect x="134" y="96" width="62" height="20" rx="10" fill="#eef1ff"/><rect x="142" y="104" width="40" height="4" rx="2" fill="#9aa8ff"/>
+  <rect x="134" y="124" width="72" height="62" rx="12" fill="#3355ff"/>
+  <rect x="144" y="134" width="30" height="5" rx="2.5" fill="#ffffff"/>
+  <rect x="144" y="145" width="50" height="4" rx="2" fill="#ffffff" opacity=".55"/>
+  <rect x="144" y="154" width="40" height="4" rx="2" fill="#ffffff" opacity=".55"/>
+  <rect x="144" y="166" width="34" height="12" rx="6" fill="#c8f560"/>
+ </g>
+ <g class="float2">
+  <path d="M24 150 64 134 104 150 64 166z" fill="#ffd08a"/>
+  <path d="M24 150 64 166v48l-40-16z" fill="#ffb547"/>
+  <path d="M64 166 104 150v48l-40 16z" fill="#e8952a"/>
+  <path d="M44 142 84 158v14l-6-3v-9L38 144z" fill="#fff3dc" opacity=".9"/>
+ </g>
+ <g class="float">
+  <circle cx="268" cy="62" r="30" fill="#e3a400"/>
+  <circle cx="265" cy="59" r="30" fill="#ffd23f"/>
+  <circle cx="265" cy="59" r="22" fill="none" stroke="#e3a400" stroke-width="3"/>
+  <text x="265" y="66" text-anchor="middle" font-family="Plus Jakarta Sans,system-ui,sans-serif" font-weight="800" font-size="19" fill="#8a5a00">Rp</text>
+  <path d="M246 42a24 24 0 0 1 14-8" stroke="#fff6c8" stroke-width="4" fill="none" stroke-linecap="round"/>
+ </g>
+ <g class="float2">
+  <rect x="232" y="128" width="84" height="66" rx="14" fill="#ffffff"/>
+  <rect x="244" y="162" width="11" height="22" rx="3" fill="#c7d0ff"/>
+  <rect x="260" y="150" width="11" height="34" rx="3" fill="#7d93ff"/>
+  <rect x="276" y="140" width="11" height="44" rx="3" fill="#3355ff"/>
+  <rect x="292" y="146" width="11" height="38" rx="3" fill="#c8f560"/>
+  <path d="M246 150l14-9 14 4 22-12" stroke="#0f1222" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+ </g>
+ <path d="M96 40l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#c8f560"/>
+ <path d="M300 10l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#ffffff" opacity=".8"/>
+ <path d="M226 214l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#c8f560"/>
+</svg>
+
   </div>
-  <nav aria-label="Menu utama"><div class="wrap" role="tablist">
-    <button role="tab" id="tab-order" aria-selected="true" data-tab="order">Order</button>
-    <button role="tab" id="tab-stok" aria-selected="false" data-tab="stok">Stok</button>
-    <button role="tab" id="tab-rekap" aria-selected="false" data-tab="rekap">Rekap</button>
-  </div></nav>
 </header>
+<nav aria-label="Menu utama"><div class="wrap"><div role="tablist">
+    <button role="tab" id="tab-order" aria-selected="true" data-tab="order"><svg class="i" aria-hidden="true"><use href="#i-receipt"/></svg>Order</button>
+    <button role="tab" id="tab-stok" aria-selected="false" data-tab="stok"><svg class="i" aria-hidden="true"><use href="#i-box"/></svg>Stok</button>
+    <button role="tab" id="tab-rekap" aria-selected="false" data-tab="rekap"><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg>Rekap</button>
+</div></div></nav>
 
 <main class="wrap">
   <div id="storeWarn" class="banner" hidden>Browser ini tidak bisa menyimpan data. Data akan hilang saat halaman ditutup, jadi rajin unduh backup ya.</div>
@@ -183,13 +308,13 @@ label small{font-weight:400;color:var(--soft)}
   <section id="sec-order" role="tabpanel" aria-labelledby="tab-order">
     <div id="remind"></div>
     <div class="stats">
-      <div class="stat"><b id="sCount">0</b><span>Order hari ini</span></div>
-      <div class="stat"><b id="sOmzet">Rp0</b><span>Omzet hari ini</span></div>
-      <button class="stat due" id="sDueBtn" type="button"><b id="sDue">Rp0</b><span id="sDueN">Belum masuk · 0 order</span></button>
+      <div class="stat"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-receipt"/></svg></span><b id="sCount">0</b><span>Order hari ini</span></div>
+      <div class="stat"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-wallet"/></svg></span><b id="sOmzet">Rp0</b><span>Omzet hari ini</span></div>
+      <button class="stat due" id="sDueBtn" type="button"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-hourglass"/></svg></span><b id="sDue">Rp0</b><span id="sDueN">Belum masuk · 0 order</span></button>
     </div>
-    <button class="btn big" id="newOrder" type="button">+ Catat order baru</button>
+    <button class="btn big" id="newOrder" type="button"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Catat order baru</button>
     <div class="filters">
-      <input class="q" id="q" type="search" placeholder="Cari nama pembeli…" aria-label="Cari nama pembeli">
+      <div class="q search"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Cari nama pembeli…" aria-label="Cari nama pembeli"></div>
       <select id="fDay" aria-label="Tanggal">
         <option value="today">Hari ini</option>
         <option value="all">Semua tanggal</option>
@@ -211,35 +336,35 @@ label small{font-weight:400;color:var(--soft)}
 
   <section id="sec-stok" role="tabpanel" aria-labelledby="tab-stok" hidden>
     <div id="restockBox"></div>
-    <button class="btn big" id="newProd" type="button">+ Tambah produk</button>
+    <button class="btn big" id="newProd" type="button"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Tambah produk</button>
     <div class="prods" id="prodList"></div>
   </section>
 
   <section id="sec-rekap" role="tabpanel" aria-labelledby="tab-rekap" hidden>
-    <div class="row" style="justify-content:space-between">
-      <h2 style="font-size:24px">Rekap harian</h2>
+    <div class="rtitle">
+      <h2>Rekap harian</h2>
       <input id="rDate" type="date" aria-label="Pilih tanggal rekap" style="width:auto">
     </div>
     <div class="datechips" id="dateChips"></div>
     <div id="recapCard"></div>
     <div class="recapActs">
-      <a class="btn wa" id="rWa" href="#" target="_blank" rel="noopener">Kirim rekap ke WhatsApp</a>
-      <button class="btn ghost" id="rCopy" type="button">Salin teks rekap</button>
-      <button class="btn ghost" id="rPng" type="button">Unduh gambar rekap</button>
+      <a class="btn wa" id="rWa" href="#" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-send"/></svg>Kirim rekap ke WhatsApp</a>
+      <button class="btn ghost" id="rCopy" type="button"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg>Salin teks rekap</button>
+      <button class="btn ghost" id="rPng" type="button"><svg class="i" aria-hidden="true"><use href="#i-image"/></svg>Unduh gambar rekap</button>
     </div>
 
     <div class="datasec">
-      <h2>Data kamu</h2>
+      <div class="dh"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-cloud"/></svg></span><h2>Data kamu</h2></div>
       <p>Semua catatan tersimpan di browser ini saja, tidak dikirim ke mana-mana. Simpan backup sesekali supaya aman kalau ganti HP atau browser dibersihkan.</p>
       <div class="field"><label for="shopName">Nama toko <small>(muncul di pesan & rekap, boleh kosong)</small></label>
         <input id="shopName" type="text" placeholder="Misal: Toko Kak Rina" maxlength="60"></div>
       <div class="grid">
-        <button class="btn" id="toDrive" type="button">Simpan ke Google Drive</button>
-        <button class="btn ghost" id="excel" type="button">Unduh Excel</button>
-        <button class="btn ghost" id="backup" type="button">Unduh backup</button>
-        <button class="btn ghost" id="restoreBtn" type="button">Pulihkan dari backup</button>
-        <button class="btn ghost" id="sample" type="button">Isi contoh data</button>
-        <button class="btn danger" id="wipe" type="button">Hapus semua data</button>
+        <button class="btn" id="toDrive" type="button"><svg class="i" aria-hidden="true"><use href="#i-cloud"/></svg>Simpan ke Google Drive</button>
+        <button class="btn ghost" id="excel" type="button"><svg class="i" aria-hidden="true"><use href="#i-sheet"/></svg>Unduh Excel</button>
+        <button class="btn ghost" id="backup" type="button"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg>Unduh backup</button>
+        <button class="btn ghost" id="restoreBtn" type="button"><svg class="i" aria-hidden="true"><use href="#i-restore"/></svg>Pulihkan dari backup</button>
+        <button class="btn ghost" id="sample" type="button"><svg class="i" aria-hidden="true"><use href="#i-sparkle"/></svg>Isi contoh data</button>
+        <button class="btn danger" id="wipe" type="button"><svg class="i" aria-hidden="true"><use href="#i-trash"/></svg>Hapus semua data</button>
       </div>
       <input id="restoreFile" type="file" accept="application/json,.json,text/plain,.txt" class="sr" tabindex="-1" aria-hidden="true">
       <p class="hint">File <b>backup</b> (.json) dipakai untuk memulihkan data. File <b>Excel</b> untuk dibaca dan dihitung sendiri, tidak bisa dipakai untuk memulihkan. Saat memulihkan di HP, file bisa langsung diambil dari Google Drive.</p>
@@ -257,6 +382,13 @@ const KEY='rekapJualan.v1', TZ='Asia/Jakarta';
 const STATUSES=['Baru','Dikemas','Dikirim','Selesai','Batal'];
 const PAY={belum:'Belum bayar',dp:'DP',lunas:'Lunas'};
 const $=id=>document.getElementById(id);
+const I=n=>`<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const ART={
+ order:`<svg class="art" viewBox="0 0 220 130" aria-hidden="true"><ellipse cx="112" cy="122" rx="84" ry="6" fill="var(--line)"/><rect x="26" y="14" width="118" height="74" rx="24" fill="var(--brandSoft)"/><path d="M52 86 44 104l26-16z" fill="var(--brandSoft)"/><rect x="44" y="34" width="62" height="8" rx="4" fill="var(--brand)" opacity=".5"/><rect x="44" y="52" width="82" height="8" rx="4" fill="var(--brand)" opacity=".3"/><rect x="122" y="50" width="70" height="66" rx="14" fill="#3355ff"/><path d="M142 58v-8a15 15 0 0 1 30 0v8" stroke="#0f1222" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="157" cy="84" r="11" fill="#c8f560"/><path d="m152 84 4 4 6-7" stroke="#0f1222" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M196 18l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#c8f560"/></svg>`,
+ box:`<svg class="art" viewBox="0 0 220 130" aria-hidden="true"><ellipse cx="110" cy="122" rx="84" ry="6" fill="var(--line)"/><path d="M40 66 76 52l36 14-36 14z" fill="#ffd08a"/><path d="M40 66 76 80v40l-36-14z" fill="#ffb547"/><path d="M76 80 112 66v40l-36 14z" fill="#e8952a"/><path d="M100 40 136 26l36 14-36 14z" fill="#c7d0ff"/><path d="M100 40 136 54v66l-36-14z" fill="#7d93ff"/><path d="M136 54 172 40v66l-36 14z" fill="#3355ff"/><rect x="146" y="70" width="16" height="10" rx="3" fill="#c8f560" transform="skewY(-21) translate(0 56)"/><path d="M186 20l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#c8f560"/><path d="M30 34l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="var(--brand)" opacity=".5"/></svg>`,
+ deco:`<svg class="deco" viewBox="0 0 150 104" aria-hidden="true"><rect x="6" y="22" width="100" height="76" rx="16" fill="#ffffff" opacity=".14"/><rect x="20" y="64" width="13" height="24" rx="4" fill="#ffffff" opacity=".55"/><rect x="39" y="52" width="13" height="36" rx="4" fill="#ffffff" opacity=".8"/><rect x="58" y="40" width="13" height="48" rx="4" fill="#ffffff"/><rect x="77" y="48" width="13" height="40" rx="4" fill="#c8f560"/><path d="M20 54l18-12 20 4 32-16" stroke="#c8f560" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="124" cy="30" r="22" fill="#e3a400"/><circle cx="122" cy="28" r="22" fill="#ffd23f"/><text x="122" y="34" text-anchor="middle" font-family="Plus Jakarta Sans,system-ui,sans-serif" font-weight="800" font-size="15" fill="#8a5a00">Rp</text></svg>`
+};
+const initials=n=>(String(n||'?').trim().split(/\s+/).filter(w=>!/^(kak|bu|pak|mbak|mas|bang|ibu|bapak)$/i.test(w))[0]||String(n||'?').trim()||'?').slice(0,1).toUpperCase();
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rp=n=>'Rp'+Math.round(Number(n)||0).toLocaleString('id-ID');
 const num=s=>Number(String(s??'').replace(/[^\d]/g,''))||0;
@@ -355,8 +487,8 @@ function renderOrders(){
     if(pay&&pay!=='unpaid'&&o.pay!==pay)return false;
     return true}).sort((a,b)=>b.at-a.at);
   const box=$('orderList');
-  if(!S.orders.length){box.innerHTML=`<div class="empty"><p><b>Belum ada order.</b><br>Catat order pertamamu, atau coba dulu pakai data contoh.</p><button class="btn ghost" type="button" data-act="sample">Isi contoh data</button></div>`;return}
-  if(!os.length){box.innerHTML=`<div class="empty"><p>${day==='today'&&!q&&!st&&!pay?'Belum ada order hari ini. Semangat, semoga cepat laris!':'Tidak ada order yang cocok dengan pencarian ini.'}</p>${day==='today'?'<button class="btn ghost" type="button" data-act="all">Lihat semua tanggal</button>':''}</div>`;return}
+  if(!S.orders.length){box.innerHTML=`<div class="empty">${ART.order}<p><b>Belum ada order.</b><br>Catat order pertamamu, atau coba dulu pakai data contoh.</p><button class="btn ghost" type="button" data-act="sample">${I('sparkle')}Isi contoh data</button></div>`;return}
+  if(!os.length){box.innerHTML=`<div class="empty">${day==='today'&&!q&&!st&&!pay?ART.order:''}<p>${day==='today'&&!q&&!st&&!pay?'Belum ada order hari ini. Semangat, semoga cepat laris!':'Tidak ada order yang cocok dengan pencarian ini.'}</p>${day==='today'?'<button class="btn ghost" type="button" data-act="all">'+I('arrow')+'Lihat semua tanggal</button>':''}</div>`;return}
   const groups={};os.forEach(o=>(groups[dayKey(o.at)]??=[]).push(o));
   box.innerHTML=Object.keys(groups).sort().reverse().map(k=>{
     const g=groups[k],l=g.filter(live);
@@ -365,14 +497,14 @@ function renderOrders(){
 function card(o){
   const d=due(o),next=STATUSES[STATUSES.indexOf(o.status)+1];
   return`<article class="order ${o.status==='Batal'?'batal':''}" data-id="${esc(o.id)}">
-  <div class="top"><h3>${esc(o.buyer||'Tanpa nama')}</h3><span class="time">${hhmm(o.at)}</span></div>
+  <div class="top"><div class="who"><span class="av" aria-hidden="true">${esc(initials(o.buyer))}</span><h3>${esc(o.buyer||'Tanpa nama')}</h3></div><span class="time">${hhmm(o.at)}</span></div>
   <ul>${o.items.map(i=>`<li><span>${esc(i.name)} × ${i.qty}</span><span>${rp(i.price*i.qty)}</span></li>`).join('')}${o.ongkir?`<li><span>Ongkir</span><span>${rp(o.ongkir)}</span></li>`:''}</ul>
   ${o.note?`<div class="note">“${esc(o.note)}”</div>`:''}
   <div class="tot"><span>Total</span><span>${rp(total(o))}</span></div>
-  <div class="row"><span class="tag ${o.pay}">${PAY[o.pay]}${o.pay==='dp'?' '+rp(o.dp):''}</span>${d>0?`<span style="color:var(--red);font-weight:700;font-size:15px">Sisa ${rp(d)}</span>`:''}</div>
+  <div class="row"><span class="tag ${o.pay}">${PAY[o.pay]}${o.pay==='dp'?' '+rp(o.dp):''}</span>${d>0?`<span class="sisa">Sisa ${rp(d)}</span>`:''}</div>
   <div class="row"><select data-act="status" aria-label="Status order ${esc(o.buyer)}">${STATUSES.map(s=>`<option ${s===o.status?'selected':''}>${s}</option>`).join('')}</select>
-  ${next&&next!=='Batal'?`<button class="btn ghost sm" type="button" data-act="next">Jadi ${next}</button>`:''}</div>
-  <div class="row">${d>0?`<button class="btn sm" type="button" data-act="bill">Buat pesan tagihan</button><button class="btn ghost sm" type="button" data-act="lunas">Tandai lunas</button>`:''}<button class="btn ghost sm" type="button" data-act="edit">Ubah</button></div>
+  ${next&&next!=='Batal'?`<button class="btn ghost sm" type="button" data-act="next">${I(next==='Dikirim'?'truck':next==='Selesai'?'check':'pkg')}Jadi ${next}</button>`:''}</div>
+  <div class="row">${d>0?`<button class="btn sm" type="button" data-act="bill">${I('chat')}Buat pesan tagihan</button><button class="btn ghost sm" type="button" data-act="lunas">${I('check')}Tandai lunas</button>`:''}<button class="btn ghost sm" type="button" data-act="edit">${I('edit')}Ubah</button></div>
 </article>`}
 $('orderList').addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
@@ -408,7 +540,7 @@ function orderForm(o){
    <div class="grid2"><div class="field"><label for="oBuyer">Nama pembeli</label><input id="oBuyer" required autocomplete="off" value="${esc(ed?o.buyer:'')}" placeholder="Misal: Kak Dinda"></div>
    <div class="field"><label for="oWa">No. WhatsApp <small>(opsional)</small></label><input id="oWa" type="tel" inputmode="tel" autocomplete="off" value="${esc(ed?o.wa:'')}" placeholder="0812…"></div></div>
    <label>Barang yang dipesan</label><div class="items" id="oItems"></div>
-   <button class="btn ghost sm" type="button" id="oAdd">+ Tambah barang lain</button>
+   <button class="btn ghost sm" type="button" id="oAdd">${I('plus')}Tambah barang lain</button>
    <div class="grid2" style="margin-top:12px"><div class="field"><label for="oOngkir">Ongkir <small>(opsional)</small></label><input id="oOngkir" inputmode="numeric" value="${ed&&o.ongkir?o.ongkir.toLocaleString('id-ID'):''}" placeholder="0"></div>
    <div class="field"><label for="oStatus">Status order</label><select id="oStatus">${STATUSES.map(s=>`<option ${s===(ed?o.status:'Baru')?'selected':''}>${s}</option>`).join('')}</select></div></div>
    <div class="field"><label for="oNote">Catatan singkat <small>(opsional)</small></label><input id="oNote" maxlength="120" value="${esc(ed?o.note:'')}" placeholder="Misal: warna navy, kirim besok pagi"></div>
@@ -477,7 +609,7 @@ function billModal(o){
   openModal(`<h2>Pesan tagihan untuk ${esc(o.buyer)}</h2>
   <div class="msg" id="bMsg">${esc(t)}</div>
   <p class="hint">${o.wa?`Akan dibuka ke nomor ${esc(o.wa)}.`:'Nomor WhatsApp belum diisi, jadi nanti pilih sendiri kontaknya di WhatsApp.'} Pesan tidak terkirim otomatis — kamu tetap yang menekan kirim.</p>
-  <div class="sheetActs"><button class="btn ghost" type="button" id="bCopy">Salin pesan</button><a class="btn wa" id="bWa" target="_blank" rel="noopener" href="${esc(waLink(o.wa,t))}">Buka di WhatsApp</a></div>
+  <div class="sheetActs"><button class="btn ghost" type="button" id="bCopy">${I('copy')}Salin pesan</button><a class="btn wa" id="bWa" target="_blank" rel="noopener" href="${esc(waLink(o.wa,t))}">${I('send')}Buka di WhatsApp</a></div>
   <button class="btn ghost" type="button" id="bClose" style="width:100%;margin-top:8px">Tutup</button>`,s=>{
     s.querySelector('#bCopy').onclick=()=>copyText(t);s.querySelector('#bClose').onclick=closeModal;
   });
@@ -487,12 +619,12 @@ function billModal(o){
 $('newProd').onclick=()=>productForm();
 function renderStock(){
   const low=S.products.filter(isLow);
-  $('restockBox').innerHTML=low.length?`<div class="restock"><h2>Perlu restok (${low.length})</h2><ul>${low.map(p=>`<li><b>${esc(p.name)}</b> — sisa ${p.stock}${p.stock<0?' (kurang '+(-p.stock)+')':''}</li>`).join('')}</ul></div>`:S.products.length?'<div class="banner" style="background:var(--okSoft);color:var(--ok)">Stok aman semua. Mantap!</div>':'';
+  $('restockBox').innerHTML=low.length?`<div class="restock"><span class="ic">${I('box')}</span><div><h2>Perlu restok (${low.length})</h2><ul>${low.map(p=>`<li><b>${esc(p.name)}</b> — sisa ${p.stock}${p.stock<0?' (kurang '+(-p.stock)+')':''}</li>`).join('')}</ul></div></div>`:S.products.length?`<div class="okbar">${I('check')}Stok aman semua. Mantap!</div>`:'';
   $('prodList').innerHTML=S.products.length?[...S.products].sort((a,b)=>(isLow(b)-isLow(a))||a.name.localeCompare(b.name,'id')).map(p=>`<div class="prod ${isLow(p)?'low':''}" data-id="${esc(p.id)}">
-    <div><h3>${esc(p.name)}</h3><div class="meta">${rp(p.price)} · tandai restok kalau sisa ≤ ${p.min}</div></div>
+    <span class="pi">${I(isLow(p)?'bell':'tag')}</span><div><h3>${esc(p.name)}</h3><div class="meta">${rp(p.price)} · tandai restok kalau sisa ≤ ${p.min}</div></div>
     <div class="stock"><button class="round" type="button" data-act="minus" aria-label="Kurangi stok ${esc(p.name)}">−</button><b aria-label="Stok">${p.stock}</b><button class="round" type="button" data-act="plus" aria-label="Tambah stok ${esc(p.name)}">+</button></div>
-    <div class="acts"><button class="btn ghost sm" type="button" data-act="restock">Barang datang</button><button class="btn ghost sm" type="button" data-act="edit">Ubah</button></div></div>`).join('')
-    :`<div class="empty"><p><b>Belum ada produk.</b><br>Tambahkan barang jualanmu, atau coba dulu pakai data contoh.</p><button class="btn ghost" type="button" data-act="sample">Isi contoh data</button></div>`;
+    <div class="acts"><button class="btn ghost sm" type="button" data-act="restock">${I('truck')}Barang datang</button><button class="btn ghost sm" type="button" data-act="edit">${I('edit')}Ubah</button></div></div>`).join('')
+    :`<div class="empty">${ART.box}<p><b>Belum ada produk.</b><br>Tambahkan barang jualanmu, atau coba dulu pakai data contoh.</p><button class="btn ghost" type="button" data-act="sample">${I('sparkle')}Isi contoh data</button></div>`;
 }
 $('prodList').addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b)return;if(b.dataset.act==='sample')return loadSample();
@@ -547,10 +679,10 @@ function renderRecap(){
   if(!days.includes(rDay))days.push(rDay);
   $('dateChips').innerHTML=days.map(k=>`<button type="button" data-k="${k}" aria-pressed="${k===rDay}">${esc(k===today()?'Hari ini':k===addDays(today(),-1)?'Kemarin':new Intl.DateTimeFormat('id-ID',{timeZone:TZ,weekday:'short',day:'numeric',month:'short'}).format(keyDate(k)))}</button>`).join('');
   const r=recapData(rDay),mx=r.top[0]?.[1]||1;
-  $('recapCard').innerHTML=`<div class="recap"><div class="rh"><h2>${esc(dayLabel(rDay))}</h2><p>${esc(longDate(rDay))}${S.shop?' · '+esc(S.shop):''}</p></div>
+  $('recapCard').innerHTML=`<div class="recap"><div class="rh"><div><h2>${esc(dayLabel(rDay))}</h2><p>${esc(longDate(rDay))}${S.shop?' · '+esc(S.shop):''}</p></div>${ART.deco}</div>
   <div class="figs"><div><b>${r.n}</b><span>Order${r.batal?` · ${r.batal} batal`:''}</span></div><div><b>${rp(r.omzet)}</b><span>Omzet (tanpa ongkir)</span></div><div class="r"><b>${rp(r.due)}</b><span>Uang yang belum masuk${r.dueN?` · ${r.dueN} order`:''}</span></div></div>
-  <div class="lists"><div><h3>Barang paling laku</h3>${r.top.length?`<div class="bars">${r.top.map(([n,q])=>`<div class="bar"><div class="l"><span>${esc(n)}</span><b>${q} pcs</b></div><div class="t"><i style="width:${q/mx*100}%"></i></div></div>`).join('')}</div>`:'<p class="hint">Belum ada barang terjual di tanggal ini.</p>'}</div>
-  <div><h3>Perlu restok</h3>${r.low.length?`<ul>${r.low.map(p=>`<li class="red">${esc(p.name)} — sisa ${p.stock}</li>`).join('')}</ul>`:'<p class="hint">Aman, belum ada yang perlu diisi ulang.</p>'}<p class="hint">Daftar restok selalu memakai stok terbaru.</p></div></div></div>`;
+  <div class="lists"><div><h3>${I('flame')}Barang paling laku</h3>${r.top.length?`<div class="bars">${r.top.map(([n,q])=>`<div class="bar"><div class="l"><span>${esc(n)}</span><b>${q} pcs</b></div><div class="t"><i style="width:${q/mx*100}%"></i></div></div>`).join('')}</div>`:'<p class="hint">Belum ada barang terjual di tanggal ini.</p>'}</div>
+  <div><h3>${I('box')}Perlu restok</h3>${r.low.length?`<ul>${r.low.map(p=>`<li class="red">${esc(p.name)} — sisa ${p.stock}</li>`).join('')}</ul>`:'<p class="hint">Aman, belum ada yang perlu diisi ulang.</p>'}<p class="hint">Daftar restok selalu memakai stok terbaru.</p></div></div></div>`;
   $('rWa').href=waLink('',recapText(r));
 }
 $('rCopy').onclick=()=>copyText(recapText(recapData(rDay)));
@@ -561,19 +693,19 @@ $('rPng').onclick=async()=>{
   const H=520+Math.max(topL.length,1)*70+90+lowL.length*52+120;
   const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
   const fit=(t,w,font)=>{g.font=font;if(g.measureText(t).width<=w)return t;while(t.length&&g.measureText(t+'…').width>w)t=t.slice(0,-1);return t+'…'};
-  g.fillStyle='#ffffff';g.fillRect(0,0,W,H);g.fillStyle='#ffb627';g.fillRect(0,0,W,250);
-  g.fillStyle='#1d1a16';g.font=`800 64px ${F}`;g.fillText('Rekap Jualan',pad,110);
+  g.fillStyle='#ffffff';g.fillRect(0,0,W,H);g.fillStyle='#3355ff';g.fillRect(0,0,W,250);g.fillStyle='rgba(255,255,255,.08)';g.beginPath();g.arc(W-80,40,220,0,7);g.fill();g.fillStyle='#c8f560';g.beginPath();g.roundRect?g.roundRect(pad,250-14,120,8,4):g.rect(pad,236,120,8);g.fill();
+  g.fillStyle='#ffffff';g.font=`800 64px ${F}`;g.fillText('Rekap Jualan',pad,110);
   g.font=`600 34px ${F}`;g.fillText(fit(longDate(r.k),W-2*pad,g.font),pad,165);
   if(S.shop){g.font=`500 30px ${F}`;g.fillText(fit(S.shop,W-2*pad,g.font),pad,212)}
-  const figs=[[String(r.n),'Order'+(r.batal?` (+${r.batal} batal)`:''),'#1d1a16'],[rp(r.omzet),'Omzet','#1d1a16'],[rp(r.due),'Belum masuk'+(r.dueN?` · ${r.dueN} order`:''),'#d62828']];
-  const cw=(W-2*pad-40)/3;figs.forEach(([v,l,col],i)=>{const x=pad+i*(cw+20);g.fillStyle='#fbf8f2';g.beginPath();g.roundRect?g.roundRect(x,290,cw,170,22):g.rect(x,290,cw,170);g.fill();
-    g.fillStyle=col;g.font=`800 44px ${F}`;let fs=44;while(g.measureText(v).width>cw-40&&fs>24){fs-=2;g.font=`800 ${fs}px ${F}`}g.fillText(v,x+20,370);g.fillStyle='#6b6358';g.font=`500 24px ${F}`;g.fillText(fit(l,cw-40,g.font),x+20,420)});
-  let y=540;g.fillStyle='#1d1a16';g.font=`700 34px ${F}`;g.fillText('Barang paling laku',pad,y);y+=30;
-  const mx=topL[0][1]||1;topL.forEach(([n,q])=>{g.fillStyle='#1d1a16';g.font=`500 28px ${F}`;g.fillText(fit(n,W-2*pad-160,g.font),pad,y+28);if(q){g.font=`700 28px ${F}`;const t=q+' pcs';g.fillText(t,W-pad-g.measureText(t).width,y+28);
-    g.fillStyle='#f1ebe0';g.fillRect(pad,y+42,W-2*pad,12);g.fillStyle='#ffb627';g.fillRect(pad,y+42,(W-2*pad)*q/mx,12)}y+=70});
-  y+=50;g.fillStyle='#1d1a16';g.font=`700 34px ${F}`;g.fillText('Perlu restok',pad,y);y+=16;
-  lowL.forEach(p=>{y+=48;g.fillStyle=p.stock==null?'#6b6358':'#d62828';g.font=`600 28px ${F}`;g.fillText(fit(p.stock==null?p.name:`• ${p.name} — sisa ${p.stock}`,W-2*pad,g.font),pad,y)});
-  g.fillStyle='#6b6358';g.font=`500 22px ${F}`;g.fillText('Dibuat dengan Rekap Jualan',pad,H-50);
+  const figs=[[String(r.n),'Order'+(r.batal?` (+${r.batal} batal)`:''),'#0f1222'],[rp(r.omzet),'Omzet','#0f1222'],[rp(r.due),'Belum masuk'+(r.dueN?` · ${r.dueN} order`:''),'#e5383b']];
+  const cw=(W-2*pad-40)/3;figs.forEach(([v,l,col],i)=>{const x=pad+i*(cw+20);g.fillStyle='#f3f5ff';g.beginPath();g.roundRect?g.roundRect(x,290,cw,170,22):g.rect(x,290,cw,170);g.fill();
+    g.fillStyle=col;g.font=`800 44px ${F}`;let fs=44;while(g.measureText(v).width>cw-40&&fs>24){fs-=2;g.font=`800 ${fs}px ${F}`}g.fillText(v,x+20,370);g.fillStyle='#5b6178';g.font=`500 24px ${F}`;g.fillText(fit(l,cw-40,g.font),x+20,420)});
+  let y=540;g.fillStyle='#0f1222';g.font=`700 34px ${F}`;g.fillText('Barang paling laku',pad,y);y+=30;
+  const mx=topL[0][1]||1;topL.forEach(([n,q])=>{g.fillStyle='#0f1222';g.font=`500 28px ${F}`;g.fillText(fit(n,W-2*pad-160,g.font),pad,y+28);if(q){g.font=`700 28px ${F}`;const t=q+' pcs';g.fillText(t,W-pad-g.measureText(t).width,y+28);
+    g.fillStyle='#e6eaff';g.fillRect(pad,y+42,W-2*pad,12);g.fillStyle='#3355ff';g.fillRect(pad,y+42,(W-2*pad)*q/mx,12)}y+=70});
+  y+=50;g.fillStyle='#0f1222';g.font=`700 34px ${F}`;g.fillText('Perlu restok',pad,y);y+=16;
+  lowL.forEach(p=>{y+=48;g.fillStyle=p.stock==null?'#5b6178':'#e5383b';g.font=`600 28px ${F}`;g.fillText(fit(p.stock==null?p.name:`• ${p.name} — sisa ${p.stock}`,W-2*pad,g.font),pad,y)});
+  g.fillStyle='#5b6178';g.font=`500 22px ${F}`;g.fillText('Dibuat dengan Rekap Jualan',pad,H-50);
   c.toBlob(async b=>{if(b&&await download(`rekap-${r.k}.png`,b))toast('Gambar rekap siap.')},'image/png');
 };
 
@@ -660,8 +792,8 @@ function driveGuide(){
   openModal(`<h2>Simpan ke Google Drive</h2>
   <p>Browser ini belum bisa langsung membuka menu Bagikan, jadi pakai dua langkah ini ya:</p>
   <ol style="padding-left:20px;margin:0 0 12px">
-   <li style="margin-bottom:8px">Unduh dua file ini:<div class="sheetActs" style="margin-top:8px"><button class="btn ghost" type="button" id="gX">Unduh Excel</button><button class="btn ghost" type="button" id="gJ">Unduh backup</button></div></li>
-   <li>Buka Google Drive, tekan <b>+ Baru</b> lalu <b>Upload file</b>, dan pilih file yang barusan diunduh.<div style="margin-top:8px"><a class="btn wa" style="width:100%" href="https://drive.google.com/drive/my-drive" target="_blank" rel="noopener">Buka Google Drive</a></div></li>
+   <li style="margin-bottom:8px">Unduh dua file ini:<div class="sheetActs" style="margin-top:8px"><button class="btn ghost" type="button" id="gX">${I('sheet')}Unduh Excel</button><button class="btn ghost" type="button" id="gJ">${I('download')}Unduh backup</button></div></li>
+   <li>Buka Google Drive, tekan <b>+ Baru</b> lalu <b>Upload file</b>, dan pilih file yang barusan diunduh.<div style="margin-top:8px"><a class="btn wa" style="width:100%" href="https://drive.google.com/drive/my-drive" target="_blank" rel="noopener">${I('cloud')}Buka Google Drive</a></div></li>
   </ol>
   <p class="hint">Di HP, cara lebih cepat: setelah file terunduh, buka notifikasi unduhan atau aplikasi File, tekan Bagikan, lalu pilih Drive.</p>
   <button class="btn ghost" type="button" id="gClose" style="width:100%;margin-top:8px">Tutup</button>`,s=>{
@@ -719,16 +851,16 @@ function backupNeed(){
 }
 function renderRemind(){
   const n=backupNeed();
-  $('remind').innerHTML=n?`<div class="remind" role="status"><b>${n.never?'Catatanmu belum pernah di-backup':`Sudah ${n.days} hari belum backup`}</b>
+  $('remind').innerHTML=n?`<div class="remind" role="status"><span class="ic">${I('bell')}</span><div><b>${n.never?'Catatanmu belum pernah di-backup':`Sudah ${n.days} hari belum backup`}</b>
   <p>Ada ${n.fresh} order yang cuma tersimpan di browser ini. Kalau HP hilang atau browser dibersihkan, catatannya ikut hilang. Simpan ke Google Drive dulu yuk, cuma sebentar.</p>
-  <div class="row"><button class="btn sm" type="button" id="rmSave">Simpan ke Google Drive</button><button class="btn ghost sm" type="button" id="rmLater">Ingatkan besok</button></div></div>`:'';
+  <div class="row"><button class="btn sm" type="button" id="rmSave">${I('cloud')}Simpan ke Google Drive</button><button class="btn ghost sm" type="button" id="rmLater">Ingatkan besok</button></div></div></div>`:'';
   if(n){$('rmSave').onclick=()=>$('toDrive').click();$('rmLater').onclick=()=>{setLS(SNOOZE,String(Date.now()+DAY));renderRemind();toast('Oke, besok diingatkan lagi.')}}
 }
 
 /* ---------- cara pakai ---------- */
 function help(){
   const empty=!S.products.length&&!S.orders.length;
-  openModal(`<h2>Cara pakai Rekap Jualan</h2>
+  openModal(`<div class="helpHero">${document.querySelector('header .hero').outerHTML}</div><h2>Cara pakai Rekap Jualan</h2>
   <ol class="steps">
    <li><div><b>Isi produkmu dulu</b>Buka tab Stok, tekan Tambah produk, lalu isi nama, harga jual, dan stok.</div></li>
    <li><div><b>Ada order dari chat? Catat</b>Tekan Catat order baru, pilih barang dan jumlahnya. Stok langsung terpotong sendiri.</div></li>
@@ -738,7 +870,7 @@ function help(){
    <li class="key"><div><b>Paling penting: backup</b>Catatanmu hanya ada di HP dan browser ini, tidak disimpan di internet. Tekan Simpan ke Google Drive (tab Rekap) minimal seminggu sekali. Ganti HP? Buka aplikasi di HP baru, lalu tekan Pulihkan dari backup.</div></li>
   </ol>
   <p class="hint" style="margin-bottom:14px">Tips: di HP, buka menu browser lalu pilih <b>Tambahkan ke layar utama</b> supaya aplikasi ini bisa dibuka seperti aplikasi biasa.</p>
-  <div class="sheetActs">${empty?'<button class="btn ghost" type="button" id="hSample">Coba data contoh</button>':''}<button class="btn" type="button" id="hOk" ${empty?'':'style="grid-column:1/-1"'}>Siap, mulai</button></div>`,s=>{
+  <div class="sheetActs">${empty?'<button class="btn ghost" type="button" id="hSample">'+I('sparkle')+'Coba data contoh</button>':''}<button class="btn" type="button" id="hOk" ${empty?'':'style="grid-column:1/-1"'}>Siap, mulai</button></div>`,s=>{
     s.querySelector('#hOk').onclick=closeModal;
     s.querySelector('#hSample')?.addEventListener('click',()=>{closeModal();loadSample()});
   });
