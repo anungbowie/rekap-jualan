@@ -914,7 +914,7 @@ function render(){
 let lastDay=today();setInterval(()=>{if(today()!==lastDay){if(rDay===lastDay)rDay=today();lastDay=today();render()}},60000);
 if(/[?&]uji\b/.test(location.search))window.__RJ={num,int,rp,dayKey,today,addDays,hhmm,waNum,waLink,initials,esc,normalize,total,sub,paid,due,billText,recapData,recapText,excelBlob,get S(){return S}};
 renderTabs();render();
-if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&self===top)navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(!getLS(SEEN)&&!S.products.length&&!S.orders.length)help();
 }
 </script>
