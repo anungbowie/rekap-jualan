@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rekap Jualan</title>
-<meta name="claude:search" content="Rekap Jualan adalah aplikasi catatan jualan untuk penjual online kecil yang menerima order lewat chat. Pengguna mencatat order, stok produk, status kirim dan bayar, lalu membuat pesan tagihan dan rekap harian untuk WhatsApp, serta menyimpan backup dan file Excel ke Google Drive. Tampilan bersih dengan tiga tab besar: Order, Stok, Rekap. Mirip buku kas sederhana atau kasir mini.">
+<meta name="claude:search" content="Rekap Jualan adalah aplikasi catatan jualan untuk penjual online kecil yang menerima order lewat chat. Pengguna mencatat order, stok produk, status kirim dan bayar, lalu membuat pesan tagihan dan rekap harian untuk WhatsApp, membaca panduan cara pakai, serta menyimpan backup dan file Excel ke Google Drive. Tampilan bersih dengan tiga tab besar: Order, Stok, Rekap. Mirip buku kas sederhana atau kasir mini.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -132,6 +132,7 @@ label small{font-weight:400;color:var(--soft)}
 .sheet{background:var(--bg);width:100%;max-width:620px;max-height:92%;overflow:auto;border-radius:22px 22px 0 0;padding:20px max(16px,4vw) calc(20px + env(safe-area-inset-bottom,0px))}
 @media(min-width:700px){.modal{align-items:center;padding:20px}.sheet{border-radius:22px}}
 .sheet h2{font-size:24px;margin-bottom:14px}
+.sheet:focus{outline:none}
 .items{display:grid;gap:8px;margin-bottom:8px}
 .item{display:grid;grid-template-columns:minmax(0,1fr) 84px 44px;gap:6px;align-items:center}
 .item input{text-align:center}
@@ -148,6 +149,16 @@ label small{font-weight:400;color:var(--soft)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:600;z-index:80;max-width:calc(100% - 32px);text-align:center}
 .toast[hidden]{display:none}
 .banner{background:var(--warnSoft);color:var(--warn);padding:10px 14px;border-radius:12px;margin-bottom:14px;font-weight:600}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.helpBtn{flex:none;min-height:44px;padding:8px 16px;border-radius:99px;border:2px solid var(--bandInk);background:transparent;color:var(--bandInk);font-weight:700;cursor:pointer;margin-top:4px}
+.remind{background:var(--warnSoft);border-radius:var(--r);padding:14px 16px;margin-bottom:16px}
+.remind b{display:block;font-size:17px;color:var(--warn);margin-bottom:4px}
+.remind p{margin:0 0 10px}
+.steps{margin:0 0 14px;padding:0;list-style:none;counter-reset:s;display:grid;gap:12px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:start}
+.steps li::before{content:counter(s);width:36px;height:36px;border-radius:50%;background:var(--band);color:var(--bandInk);display:grid;place-items:center;font-weight:800}
+.steps li.key::before{background:var(--red);color:#fff}
+.steps b{display:block}
 .hint{font-size:14px;color:var(--soft);margin:6px 0 0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(prefers-reduced-motion:no-preference){.btn,.round,nav button{transition:transform .08s}.btn:active,.round:active{transform:scale(.97)}}
@@ -156,7 +167,7 @@ label small{font-weight:400;color:var(--soft)}
 <body>
 <header>
   <div class="wrap">
-    <h1>Rekap Jualan</h1>
+    <div class="head"><h1>Rekap Jualan</h1><button class="helpBtn" id="helpBtn" type="button">Cara pakai</button></div>
     <p id="hello">Catat order, pantau stok, tagih dengan sopan.</p>
   </div>
   <nav aria-label="Menu utama"><div class="wrap" role="tablist">
@@ -170,6 +181,7 @@ label small{font-weight:400;color:var(--soft)}
   <div id="storeWarn" class="banner" hidden>Browser ini tidak bisa menyimpan data. Data akan hilang saat halaman ditutup, jadi rajin unduh backup ya.</div>
 
   <section id="sec-order" role="tabpanel" aria-labelledby="tab-order">
+    <div id="remind"></div>
     <div class="stats">
       <div class="stat"><b id="sCount">0</b><span>Order hari ini</span></div>
       <div class="stat"><b id="sOmzet">Rp0</b><span>Omzet hari ini</span></div>
@@ -236,7 +248,7 @@ label small{font-weight:400;color:var(--soft)}
   </section>
 </main>
 
-<div class="modal" id="modal" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<div class="modal" id="modal" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true" tabindex="-1"></div></div>
 <div class="toast" id="toast" role="status" hidden></div>
 
 <script>
@@ -259,14 +271,14 @@ const dayLabel=k=>k===today()?'Hari ini':k===addDays(today(),-1)?'Kemarin':longD
 
 /* ---------- data ---------- */
 let canStore=true;
-let S={shop:'',products:[],orders:[],lastBackup:0};
+let S={shop:'',products:[],orders:[],lastBackup:0,sample:false};
 try{const raw=localStorage.getItem(KEY);if(raw)S=normalize(JSON.parse(raw));}catch(e){canStore=false}
 try{localStorage.setItem(KEY+'.t','1');localStorage.removeItem(KEY+'.t')}catch(e){canStore=false}
 if(!canStore)$('storeWarn').hidden=false;
 
 function normalize(d){
   if(!d||typeof d!=='object'||!Array.isArray(d.products)||!Array.isArray(d.orders))throw new Error('format');
-  return{shop:String(d.shop||''),lastBackup:Number(d.lastBackup)||0,
+  return{shop:String(d.shop||''),lastBackup:Number(d.lastBackup)||0,sample:!!d.sample,
     products:d.products.map(p=>({id:String(p.id||uid()),name:String(p.name||'Tanpa nama'),price:num(p.price),stock:Math.round(Number(p.stock)||0),min:p.min==null?3:Math.max(0,Math.round(Number(p.min)||0))})),
     orders:d.orders.map(o=>({id:String(o.id||uid()),at:Number(o.at)||Date.now(),buyer:String(o.buyer||''),wa:String(o.wa||''),note:String(o.note||''),ongkir:num(o.ongkir),
       status:STATUSES.includes(o.status)?o.status:'Baru',pay:PAY[o.pay]?o.pay:'belum',dp:num(o.dp),
@@ -287,7 +299,7 @@ function moveStock(items,sign){items.forEach(i=>{const p=prod(i.pid);if(p)p.stoc
 let tt;
 function toast(t){const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,2600)}
 let lastFocus;
-function openModal(html,bind){lastFocus=document.activeElement;$('sheet').innerHTML=html;$('modal').hidden=false;bind&&bind($('sheet'));const f=$('sheet').querySelector('input,select,textarea,button');f&&f.focus()}
+function openModal(html,bind){lastFocus=document.activeElement;$('sheet').innerHTML=html;$('modal').hidden=false;bind&&bind($('sheet'));const sh=$('sheet'),f=sh.querySelector('input,select,textarea');sh.scrollTop=0;(f||sh).focus({preventScroll:!f})}
 function closeModal(){$('modal').hidden=true;$('sheet').innerHTML='';lastFocus&&lastFocus.focus&&lastFocus.focus()}
 $('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('modal').hidden)closeModal()});
@@ -568,7 +580,7 @@ $('rPng').onclick=async()=>{
 /* ---------- data ---------- */
 $('shopName').addEventListener('input',e=>{S.shop=e.target.value.trim();save();renderRecap()});
 const backupBlob=t=>new Blob([JSON.stringify({app:'rekap-jualan',versi:1,...S,lastBackup:t},null,1)],{type:'application/json'});
-const markBackup=t=>{S.lastBackup=t;save();renderData()};
+const markBackup=t=>{S.lastBackup=t;save();render()};
 $('backup').onclick=async()=>{
   const t=Date.now();
   if(await download(`backup-rekap-jualan-${today()}.json`,backupBlob(t))){markBackup(t);toast('Backup diunduh. Simpan file-nya baik-baik ya.')}
@@ -680,27 +692,68 @@ async function loadSample(){
    [-2,16,0,'Lia','087812341234',[[1,1],[0,1]],'',12000,'Selesai','lunas',0],
    [-3,10,15,'Rizky','',[[3,3]],'Buat seminar kantor',15000,'Selesai','belum',0]];
   const orders=O.map(([d,h,m,buyer,wa,its,note,ongkir,status,pay,dp])=>({id:uid(),at:at(addDays(t,d),h,m),buyer,wa,note,ongkir,status,pay,dp,items:its.map(([pi,qty])=>({pid:P[pi].id,name:P[pi].name,price:P[pi].price,qty}))}));
-  S={shop:S.shop||'Toko Contoh',products:P,orders,lastBackup:S.lastBackup};
+  S={shop:S.shop||'Toko Contoh',products:P,orders,lastBackup:S.lastBackup,sample:true};
   orders.forEach(o=>{if(o.status!=='Batal')moveStock(o.items,-1)});
   save();$('fDay').value='today';render();toast('Data contoh sudah diisi. Silakan dicoba-coba!');
 }
 $('sample').onclick=loadSample;
 $('wipe').onclick=async()=>{
   if(!await ask({title:'Hapus semua data?',body:'Semua produk, order, dan nama toko akan dihapus dari browser ini dan tidak bisa dikembalikan, kecuali kamu punya file backup.'},'Ya, hapus semua',true))return;
-  S={shop:'',products:[],orders:[],lastBackup:0};try{localStorage.removeItem(KEY)}catch(e){}save();render();toast('Semua data sudah dihapus. Mulai dari awal, semangat!');
+  S={shop:'',products:[],orders:[],lastBackup:0,sample:false};try{localStorage.removeItem(KEY)}catch(e){}save();render();toast('Semua data sudah dihapus. Mulai dari awal, semangat!');
 };
 function renderData(){
   if(document.activeElement!==$('shopName'))$('shopName').value=S.shop;
   $('lastBackup').textContent=S.lastBackup?`Backup terakhir: ${longDate(dayKey(S.lastBackup))}, pukul ${hhmm(S.lastBackup)}.`:(S.orders.length?'Belum pernah unduh backup.':'');
 }
 
+/* ---------- pengingat backup ---------- */
+const SNOOZE=KEY+'.nanti',SEEN=KEY+'.panduan',DAY=864e5;
+const getLS=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const setLS=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+function backupNeed(){
+  if(S.sample||!S.orders.length)return null;
+  const now=Date.now(),fresh=S.orders.filter(o=>o.at>S.lastBackup).length;
+  if(!fresh||Number(getLS(SNOOZE))>now)return null;
+  if(!S.lastBackup){const first=Math.min(...S.orders.map(o=>o.at));return S.orders.length>=5||now-first>3*DAY?{never:true,fresh}:null}
+  const days=Math.floor((now-S.lastBackup)/DAY);return days>=7?{days,fresh}:null;
+}
+function renderRemind(){
+  const n=backupNeed();
+  $('remind').innerHTML=n?`<div class="remind" role="status"><b>${n.never?'Catatanmu belum pernah di-backup':`Sudah ${n.days} hari belum backup`}</b>
+  <p>Ada ${n.fresh} order yang cuma tersimpan di browser ini. Kalau HP hilang atau browser dibersihkan, catatannya ikut hilang. Simpan ke Google Drive dulu yuk, cuma sebentar.</p>
+  <div class="row"><button class="btn sm" type="button" id="rmSave">Simpan ke Google Drive</button><button class="btn ghost sm" type="button" id="rmLater">Ingatkan besok</button></div></div>`:'';
+  if(n){$('rmSave').onclick=()=>$('toDrive').click();$('rmLater').onclick=()=>{setLS(SNOOZE,String(Date.now()+DAY));renderRemind();toast('Oke, besok diingatkan lagi.')}}
+}
+
+/* ---------- cara pakai ---------- */
+function help(){
+  const empty=!S.products.length&&!S.orders.length;
+  openModal(`<h2>Cara pakai Rekap Jualan</h2>
+  <ol class="steps">
+   <li><div><b>Isi produkmu dulu</b>Buka tab Stok, tekan Tambah produk, lalu isi nama, harga jual, dan stok.</div></li>
+   <li><div><b>Ada order dari chat? Catat</b>Tekan Catat order baru, pilih barang dan jumlahnya. Stok langsung terpotong sendiri.</div></li>
+   <li><div><b>Ubah status di kartu order</b>Baru → Dikemas → Dikirim → Selesai. Kalau batal, pilih Batal, stoknya balik lagi.</div></li>
+   <li><div><b>Belum dibayar? Kirim tagihan</b>Tekan Buat pesan tagihan, lalu salin atau buka di WhatsApp. Pesannya tidak terkirim sendiri, kamu yang tekan kirim.</div></li>
+   <li><div><b>Tutup toko, lihat rekap</b>Di tab Rekap ada omzet, uang yang belum masuk, barang paling laku, dan yang perlu restok. Bisa dikirim ke WhatsApp atau diunduh jadi gambar.</div></li>
+   <li class="key"><div><b>Paling penting: backup</b>Catatanmu hanya ada di HP dan browser ini, tidak disimpan di internet. Tekan Simpan ke Google Drive (tab Rekap) minimal seminggu sekali. Ganti HP? Buka aplikasi di HP baru, lalu tekan Pulihkan dari backup.</div></li>
+  </ol>
+  <p class="hint" style="margin-bottom:14px">Tips: di HP, buka menu browser lalu pilih <b>Tambahkan ke layar utama</b> supaya aplikasi ini bisa dibuka seperti aplikasi biasa.</p>
+  <div class="sheetActs">${empty?'<button class="btn ghost" type="button" id="hSample">Coba data contoh</button>':''}<button class="btn" type="button" id="hOk" ${empty?'':'style="grid-column:1/-1"'}>Siap, mulai</button></div>`,s=>{
+    s.querySelector('#hOk').onclick=closeModal;
+    s.querySelector('#hSample')?.addEventListener('click',()=>{closeModal();loadSample()});
+  });
+  setLS(SEEN,'1');
+}
+$('helpBtn').onclick=help;
+
 function render(){
   $('hello').textContent=S.shop?`Semangat jualan hari ini, ${S.shop}!`:'Catat order, pantau stok, tagih dengan sopan.';
-  renderStats();renderDayOptions();renderOrders();renderStock();renderRecap();renderData();
+  renderRemind();renderStats();renderDayOptions();renderOrders();renderStock();renderRecap();renderData();
 }
 // ganti hari otomatis kalau halaman dibiarkan terbuka lewat tengah malam
 let lastDay=today();setInterval(()=>{if(today()!==lastDay){if(rDay===lastDay)rDay=today();lastDay=today();render()}},60000);
 renderTabs();render();
+if(!getLS(SEEN)&&!S.products.length&&!S.orders.length)help();
 }
 </script>
 </body>

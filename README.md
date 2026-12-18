@@ -6,6 +6,8 @@ Aplikasi catatan jualan untuk penjual online kecil yang menerima order lewat cha
 - Semua data tersimpan di browser pengguna (localStorage) dan tidak dikirim ke mana pun.
 - Pesan WhatsApp tidak pernah terkirim otomatis, hanya disiapkan untuk disalin atau dibuka lewat wa.me.
 - Backup (.json) untuk memulihkan data, file Excel (.xlsx) untuk dibaca, dan tombol simpan ke Google Drive lewat menu Bagikan HP.
+- Panduan cara pakai yang muncul otomatis di kunjungan pertama, dan bisa dibuka lagi lewat tombol **Cara pakai**.
+- Pengingat backup kalau ada order yang belum pernah di-backup, atau backup terakhir sudah lebih dari 7 hari.
 - Tanggal selalu mengikuti zona waktu Asia/Jakarta.
 
 ## Cara pakai
